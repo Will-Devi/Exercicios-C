@@ -8,17 +8,28 @@ int main (void) {
     
     printf ("Seja bem o sistema de cadatros de produtos\n");
 
-    //for inicial para recebe os valres e verificar ser são valores aceitaveis 
-     for (int i = 0; i < 10; i++) {
+    /*for inicial para recebe os valores, sem ++i a incrementação
+      mantem a funcianlida até recebe dez valores validos 
+      if verificar ser são valores aceitaveis*/ 
+     for (int i = 0; i < 10;) {
     printf("Informe o valor do produto:\n");
 
         if (scanf("%f", &preco[i]) != 1) {
             printf("Entrada invalida! Informe um numero.\n");
-         return 1;
+          
+            int caractere;
+            while ((caractere = getchar()) != '\n' && caractere != EOF) {
+                // Limpa a entrada com ocaracterio invalido para não preencher falso
+            }
+        continue ;
          }
-         if (preco <= 0) { 
-            printf ("ERROR !! o preço deve ser maoir que zeor.\n");
+        
+        if (preco[i] <= 0) { 
+            printf ("ERROR !! o preço deve ser maior que zero.\n");
+         continue ;
          }
+
+         i++;
     }
 
         printf ("Como deseja organizar os produtos informados, em ordem crecente ou decrecente dos valores ??\n");
